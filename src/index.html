@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive CRUD demo using Fetch API and JSONPlaceholder.">
+
+  <title>Fetch API CRUD Demo</title>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="crud-lab">
+    <header class="crud-lab__header">
+      <p class="crud-lab__eyebrow">JavaScript Homework #14</p>
+
+      <h1>Fetch API CRUD Demo</h1>
+
+      <p class="crud-lab__description">
+        Test asynchronous GET, POST, PUT, PATCH, and DELETE requests using
+        the Fetch API.
+      </p>
+    </header>
+
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="workspace__controls">
+        <div class="workspace__heading">
+          <div>
+            <p class="workspace__label">Request builder</p>
+            <h2 id="workspace-title">Configure an HTTP request</h2>
+          </div>
+
+          <span id="request-status" class="status status--ready" role="status" aria-live="polite">
+            Ready
+          </span>
+        </div>
+
+        <div class="method-selector" role="group" aria-label="HTTP method">
+          <button class="method-button method-button--active" type="button" data-method="GET">
+            GET
+          </button>
+
+          <button class="method-button" type="button" data-method="POST">
+            POST
+          </button>
+
+          <button class="method-button" type="button" data-method="PUT">
+            PUT
+          </button>
+
+          <button class="method-button" type="button" data-method="PATCH">
+            PATCH
+          </button>
+
+          <button class="method-button" type="button" data-method="DELETE">
+            DELETE
+          </button>
+        </div>
+
+        <form id="request-form" class="request-form">
+          <div class="form-field">
+            <label id="resource-label" for="resource-input">
+              Resource segment
+            </label>
+
+            <div class="endpoint">
+              <span class="endpoint__base">
+                jsonplaceholder.typicode.com
+              </span>
+
+              <input id="resource-input" name="resource" type="text" value="/posts/1" autocomplete="off"
+                spellcheck="false" required>
+            </div>
+
+            <p id="resource-hint" class="form-field__hint">
+              Enter an API segment, for example /posts/1.
+            </p>
+          </div>
+
+          <div id="body-field" class="form-field form-field--hidden">
+            <label for="body-input">Request body</label>
+
+            <textarea id="body-input" name="body" rows="9" spellcheck="false">{
+  "title": "Homework 14",
+  "body": "Fetch API demo",
+  "userId": 1
+}</textarea>
+
+            <p class="form-field__hint">
+              Enter a valid JSON object.
+            </p>
+          </div>
+
+          <div class="request-form__actions">
+            <button class="button button--primary" type="submit">
+              Send request
+            </button>
+
+            <button class="button button--secondary" type="reset">
+              Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="workspace__response">
+        <div class="response-panel__heading">
+          <div>
+            <p class="workspace__label">Server response</p>
+            <h2>Result</h2>
+          </div>
+
+          <span id="active-method" class="method-badge">
+            GET
+          </span>
+        </div>
+
+        <div class="request-summary">
+          <span>Endpoint</span>
+          <code id="request-url">
+            https://jsonplaceholder.typicode.com/posts/1
+          </code>
+        </div>
+
+        <pre id="response-output" class="response-output"
+          aria-live="polite"><code>Select a method and send a request.</code></pre>
+      </div>
+    </section>
+
+    <section class="method-guide" aria-labelledby="method-guide-title">
+      <div class="method-guide__heading">
+        <p class="crud-lab__eyebrow">HTTP methods</p>
+        <h2 id="method-guide-title">CRUD reference</h2>
+      </div>
+
+      <div class="method-guide__grid">
+        <article>
+          <span class="method-guide__method">GET</span>
+          <h3>Read</h3>
+          <p>Retrieve an existing resource from the API.</p>
+        </article>
+
+        <article>
+          <span class="method-guide__method">POST</span>
+          <h3>Create</h3>
+          <p>Send data to create a new resource.</p>
+        </article>
+
+        <article>
+          <span class="method-guide__method">PUT</span>
+          <h3>Replace</h3>
+          <p>Replace the complete representation of a resource.</p>
+        </article>
+
+        <article>
+          <span class="method-guide__method">PATCH</span>
+          <h3>Update</h3>
+          <p>Update selected properties of an existing resource.</p>
+        </article>
+
+        <article>
+          <span class="method-guide__method">DELETE</span>
+          <h3>Delete</h3>
+          <p>Remove a resource using its identifier.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© Andrii Dolzhenko. All Rights Reserved. 2026.</p>
+  </footer>
+
+  <script type="module" src="./demo.js"></script>
+</body>
+
+</html>
